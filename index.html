@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI TERGEUSHI KZ</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101827;color:white;font-family:Arial}
+header{background:#172b46;padding:22px;text-align:center}
+header h1{color:#42d9ff;margin:0}
+main{max-width:750px;margin:auto;padding:16px}
+.card{background:#1e293b;padding:18px;border-radius:13px;margin:14px 0}
+button{background:#087cf0;color:white;border:0;padding:13px;border-radius:9px;width:100%;margin:6px 0;font-size:16px}
+textarea,input,select{width:100%;padding:13px;border-radius:8px;margin:7px 0;font-size:15px}
+h2{color:#42d9ff}
+.small{color:#b8c5d8;font-size:13px}
+.result{white-space:pre-wrap;background:#101827;padding:13px;border-radius:8px;margin-top:10px}
+</style>
+</head>
+<body>
+<header>
+<h1>AI TERGEUSHI KZ</h1>
+<p>Зияткерлік құқықтық көмекші жүйе</p>
+</header>
+<main>
+<div class="card">
+<h2>Жұмыс кабинетін таңдаңыз</h2>
+<button onclick="show('investigator')">Тергеуші кабинеті</button>
+<button onclick="show('inquirer')">Анықтаушы кабинеті</button>
+<button onclick="show('manager')">Басшы кабинеті</button>
+</div>
+
+<section id="investigator" class="card">
+<h2>Тергеуші кабинеті</h2>
+<textarea id="event" rows="5" placeholder="Оқиғаның мән-жайын енгізіңіз..."></textarea>
+<button onclick="analyze()">Оқиғаны талдау</button>
+<div id="analysis" class="result">Талдау нәтижесі осында шығады.</div>
+</section>
+
+<section id="inquirer" class="card">
+<h2>Анықтаушы кабинеті</h2>
+<textarea id="material" placeholder="Материал туралы ақпарат енгізіңіз"></textarea>
+<button onclick="document.getElementById('inquiryResult').innerText='Материал енгізілді. Құқықтық саралау үшін фактілер мен қолданыстағы заң нормаларын тексеріңіз.'">Материалды тексеру</button>
+<div id="inquiryResult" class="result"></div>
+</section>
+
+<section id="manager" class="card">
+<h2>Басшы кабинеті</h2>
+<p>Істерді бақылау және есеп жүргізу модулі.</p>
+<input id="task" placeholder="Тапсырма атауы">
+<button onclick="addTask()">Тапсырма қосу</button>
+<div id="tasks" class="result">Тапсырмалар тізімі бос.</div>
+</section>
+
+<div class="card">
+<h2>ҚР заңнамасы</h2>
+<p>Ресми құқықтық ақпарат көздері:</p>
+<p><a href="https://adilet.zan.kz/" style="color:#42d9ff">Әділет — заңнамалық база</a></p>
+<p><a href="https://adilet.zan.kz/kaz/docs/K1400000226" style="color:#42d9ff">Қылмыстық кодекс</a></p>
+<p><a href="https://adilet.zan.kz/kaz/docs/K1400000231" style="color:#42d9ff">Қылмыстық-процестік кодекс</a></p>
+<p class="small">Баптар мен олардың қолданыстағы редакциясын ресми дереккөзден тексеріңіз.</p>
+</div>
+<p class="small">Демонстрациялық нұсқа. Нақты істер мен құпия деректерді енгізбеңіз. Автоматты қорытындылар заңдық шешім болып саналмайды.</p>
+</main>
+<script>
+function show(id){
+document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+function analyze(){
+let v=document.getElementById('event').value.trim();
+let r=document.getElementById('analysis');
+if(!v){r.innerText='Алдымен оқиғаны сипаттаңыз.';return;}
+r.innerText='Оқиға қабылданды.\n\nМән-жайлар:\n'+v+
+'\n\nТексеру қажет:\n1. Оқиға орны мен уақыты.\n2. Қатысушылар мен куәгерлер.\n3. Растайтын дәлелдемелер.\n4. Құқықтық саралау үшін қажетті белгілер.\n\nБұл автоматты құқықтық қорытынды емес. Бапты ресми заңнамамен тексеру қажет.';
+}
+function addTask(){
+let v=document.getElementById('task').value.trim();
+if(!v)return;
+let r=document.getElementById('tasks');
+if(r.innerText==='Тапсырмалар тізімі бос.')r.innerText='';
+r.innerText+='• '+v+'\n';
+document.getElementById('task').value='';
+}
+</script>
+</body>
+</html>
